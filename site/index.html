@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcam gaze tracker</title>
+<meta name="description" content="A simulated demo of an open-source eye tracker for ordinary webcams. No camera needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23000' stroke-width='9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f0f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div>
+    <h1>Point with your eyes, using any webcam</h1>
+    <p>In this simulation, your mouse plays the part of your eyes. Hold it still on something until the ring fills, then wink.</p>
+  </div>
+  <a class="main" href="https://github.com/Donatello-Leonardo-Michelangelo-Raphael/webcam-gaze-tracker">Get the code</a>
+</header>
+
+<section id="demo" aria-label="Simulated demo">
+  <div id="stage">
+    <svg class="wall" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fb5"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ba7b8"/><stop offset="1" stop-color="#136079"/></linearGradient>
+      </defs>
+      <rect width="1200" height="640" fill="url(#sky)"/>
+      <circle cx="845" cy="292" r="62" fill="#fff1cf"/>
+      <path d="M0 330C130 262 230 300 340 270S560 330 690 338H0Z" fill="#7fb0b4"/>
+      <path d="M760 338C880 280 960 306 1050 262S1160 270 1200 250V338Z" fill="#6aa0a8"/>
+      <rect y="336" width="1200" height="304" fill="url(#sea)"/>
+      <path d="M800 350h92M782 372h128M812 396h70M794 424h106M822 456h48" stroke="#ffe9c4" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      <path d="M0 470C160 400 300 420 430 480S640 560 760 640H0Z" fill="#1f5d4c"/>
+      <path d="M0 470C160 400 300 420 430 480C300 452 150 470 0 540Z" fill="#3b8262"/>
+      <path d="M1200 500C1080 480 990 540 900 640H1200Z" fill="#174a3f"/>
+    </svg>
+    <div id="icons"></div>
+    <div id="win" hidden><div class="bar"><span id="winname"></span><button data-t="Close" type="button" tabindex="-1" aria-label="Close window">✕</button></div><p id="wintext"></p></div>
+    <ul id="menu" hidden><li>Open</li><li>Rename</li><li>Copy</li></ul>
+    <div id="task"></div>
+    <div id="box" hidden></div>
+    <svg id="over" aria-hidden="true"></svg>
+    <p id="say" role="status"></p>
+  </div>
+  <div id="controls">
+    <button id="wl" type="button">Wink left <small>click</small></button>
+    <button id="wr" type="button">Wink right <small>right-click</small></button>
+    <button id="bb" type="button">Blink twice <small>double-click</small></button>
+    <button id="shut" type="button" aria-pressed="false">Close eyes</button>
+    <label><input id="em" type="checkbox" checked> Eye mouse</label>
+    <label><input id="raw" type="checkbox"> Show unsmoothed signal</label>
+  </div>
+</section>
+
+<section class="band how">
+  <h2>From a face to a point on the screen</h2>
+  <ol>
+    <li><b>Read the gaze.</b> A public neural network looks at your face and estimates the direction you're looking.</li>
+    <li><b>Fit it to you.</b> You follow dots for about 3½ minutes. That trains a small model for your eyes, camera and screen.</li>
+    <li><b>Steady it.</b> Smoothing holds the circle still while you look at one spot, then lets it jump when your eyes do.</li>
+  </ol>
+</section>
+
+<section class="band facts">
+  <div>
+    <h2>What to expect</h2>
+    <p>The real app runs on Windows. A webcam is less precise than a dedicated eye tracker: it suits icons and buttons better than single words. This demo has more even noise than real life, where light, glasses and moving about all matter.</p>
+  </div>
+  <div>
+    <h2>Privacy</h2>
+    <p>This page is a simulation. It never asks for your camera, and the site has no analytics. The app processes video on your own PC. It saves calibration recordings there, including pictures of your face, unless you turn that off.</p>
+  </div>
+</section>
+
+<footer class="band"><a href="https://github.com/Donatello-Leonardo-Michelangelo-Raphael/webcam-gaze-tracker#install">Install guide</a><a href="https://github.com/Donatello-Leonardo-Michelangelo-Raphael/webcam-gaze-tracker/blob/main/THIRD_PARTY_NOTICES.md">Licences and credits</a></footer>
+<script src="demo.js"></script>
+</body>
+</html>
