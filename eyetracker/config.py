@@ -67,7 +67,7 @@ class Settings:
     logging_enabled: bool = False
     engine_standby: bool = True                # keep the NVIDIA engine pre-loaded (RAM only, no GPU memory)
     learn_from_clicks: bool = True             # live drift correction from everyday clicks (stored locally)
-    record_sessions: bool = True               # save calibration + accuracy-test recordings (face crops, local
+    record_sessions: bool = False              # opt-in: save calibration + accuracy-test recordings (face crops, local
                                                # only) for the offline benchmark / future training
     # eye-mouse mode (control/eye_mouse.py): Ctrl+Shift+A while tracking
     eye_mouse_dwell_s: float = 0.5             # gaze held this long near an object → the cursor latches onto it

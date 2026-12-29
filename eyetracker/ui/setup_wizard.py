@@ -28,8 +28,9 @@ class WelcomePage(QWizardPage):
             "• <b>Press Esc</b> to stop.<br>"
             "• When you look away (keyboard, other monitor, eyes closed) the circle hides.<br><br>"
             "<i>Privacy: everything runs on this computer and nothing is sent anywhere. Kept only on this "
-            "computer: calibration recordings (face crops, can be turned off in Settings) and a small grey "
-            "picture of the room behind you, with you blanked out, used to notice if the camera moved.</i>")
+            "computer: your calibration numbers and a small grey "
+            "picture of the room behind you, with you blanked out, used to notice if the camera moved. "
+            "Pictures of your face are saved only if you turn on recordings in Settings.</i>")
         lbl.setWordWrap(True)
         QVBoxLayout(self).addWidget(lbl)
 

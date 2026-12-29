@@ -194,3 +194,13 @@ def test_tc_cfg_16_eye_mouse_settings_defaults_and_validation(tmp_path):
     assert s.eye_mouse_unlatch_s == 1.0 and s.eye_mouse_unlatch_mult == 3.5 and s.double_blink_gap_s == 0.3
     save_settings(s, p)
     assert load_settings(p) == s
+
+
+def test_tc_cfg_recordings_are_opt_in(tmp_path):
+    """TC-CFG-OPT: face recordings are off for new users and for configs without the key; an explicit choice is kept."""
+    from eyetracker.config import Settings, load_settings
+    assert Settings().record_sessions is False
+    p = tmp_path / "config.json"
+    for text, expect in (("{}", False), ('{"record_sessions": true}', True), ('{"record_sessions": false}', False)):
+        p.write_text(text, encoding="utf-8")
+        assert load_settings(p).record_sessions is expect

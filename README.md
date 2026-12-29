@@ -63,10 +63,12 @@ single words. Even light from the front helps the most.
 Video is processed on your PC and isn't uploaded. The app only goes online to download the network weights.
 It does save some files in `%APPDATA%\EyeTracker`:
 
-* **Calibration and accuracy-test recordings, which include pictures of your face. This is on by default**; you can turn
-  it off in Settings.
 * Your calibration profile, which includes eye and head measurements and a small grey picture of the room behind you.
 * Clicks used to correct drift, and gaze logs if you turn logging on.
+
+**Pictures of your face are not saved unless you ask for it.** If you turn on recordings in Settings, calibrations and
+accuracy tests also save cropped face pictures there, for measuring accuracy offline. Settings has a button to delete
+them all.
 
 **Don't share that folder or attach it to an issue.** Only load profiles you made yourself: they are Python pickle
 files, which can run code when opened.
