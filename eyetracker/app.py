@@ -153,7 +153,7 @@ class EyeTrackerApp(QObject):
         if not self.settings.first_run_complete or not self.settings.camera_name:
             QTimer.singleShot(200, self.run_wizard)
         else:
-            self.tray.showMessage("Eye Tracker", "Hold Ctrl and wiggle the mouse to start tracking. Esc stops.",
+            self.tray.showMessage("Gazelle", "Hold Ctrl and wiggle the mouse to start tracking. Esc stops.",
                                   QSystemTrayIcon.Information, 4000)
 
     def quit(self) -> None:
@@ -185,7 +185,7 @@ class EyeTrackerApp(QObject):
 
     def _notify(self, text: str, icon=QSystemTrayIcon.Information, ms: int = 5000) -> None:
         log.info("Notice: %s", text)
-        self.tray.showMessage("Eye Tracker", text, icon, ms)
+        self.tray.showMessage("Gazelle", text, icon, ms)
 
     def _is_tracking_state(self) -> bool:
         """Tracking with or without the eye mouse: camera on, gaze circle shown, checks running."""
@@ -225,7 +225,7 @@ class EyeTrackerApp(QObject):
         self.state = "idle"
         self.listener.set_active(False)
         self.tray.set_state("error", message.splitlines()[0][:100])
-        self.tray.showMessage("Eye Tracker: problem", message, QSystemTrayIcon.Critical, 8000)
+        self.tray.showMessage("Gazelle: problem", message, QSystemTrayIcon.Critical, 8000)
 
     def _resolve_camera(self) -> CameraInfo | None:
         try:
@@ -1049,7 +1049,7 @@ class EyeTrackerApp(QObject):
         self._set_state("idle")
         self._end_session_if_unused()
         if report is not None and report.mean_error_px == report.mean_error_px:
-            self.tray.showMessage("Eye Tracker: accuracy test",
+            self.tray.showMessage("Gazelle: accuracy test",
                                   f"Accuracy {report.mean_error_deg:.1f}° · precision {report.precision_rms_px:.0f} px"
                                   f" · data loss {report.data_loss_pct:.0f}%", QSystemTrayIcon.Information, 6000)
         if self._resume_after_test:
@@ -1140,7 +1140,7 @@ class EyeTrackerApp(QObject):
         from eyetracker.recording.heatmap import render_heatmap, screenshot_primary
         path = latest_log()
         if path is None:
-            QMessageBox.information(None, "Eye Tracker", "No gaze recordings yet.\n\n"
+            QMessageBox.information(None, "Gazelle", "No gaze recordings yet.\n\n"
                                     "Turn on 'Record gaze to CSV' in Settings, track for a while, then try again.")
             return
         data = load_log(path)
@@ -1155,7 +1155,7 @@ class EyeTrackerApp(QObject):
         if sys.platform == "win32":
             os.startfile(str(out))  # noqa: S606 - opens the PNG in the default viewer
         else:  # pragma: no cover
-            self.tray.showMessage("Eye Tracker", f"Heatmap saved to {out}")
+            self.tray.showMessage("Gazelle", f"Heatmap saved to {out}")
 
     def open_debug(self) -> None:
         from eyetracker.ui.debug_view import DebugView
@@ -1173,7 +1173,7 @@ class EyeTrackerApp(QObject):
                 return
         profile = load_profile(cam.name, self._choice.backend)
         self.debug_view = DebugView(profile.ear_threshold if profile else None, list(backend.feature_names))
-        self.debug_view.setWindowTitle(f"Eye Tracker — Debug view ({engine_label(self._choice)})")
+        self.debug_view.setWindowTitle(f"Gazelle — Debug view ({engine_label(self._choice)})")
         self.debug_view.closed.connect(self._on_debug_closed)
         self.debug_view.show()
         if self.worker is not None:
@@ -1240,26 +1240,28 @@ class EyeTrackerApp(QObject):
             save_settings(self.settings)
             QTimer.singleShot(300, lambda: self.start_calibration(then_track=False))
         elif not self.settings.first_run_complete:
-            self.tray.showMessage("Eye Tracker", "Setup cancelled. Right-click the tray icon → Settings to set up.",
+            self.tray.showMessage("Gazelle", "Setup cancelled. Right-click the tray icon → Settings to set up.",
                                   QSystemTrayIcon.Warning, 5000)
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv if argv is None else argv
     setup_logging()
-    log.info("Eye Tracker %s starting", __version__)
+    log.info("Gazelle %s starting", __version__)
     try:  # many BLAS threads only add overhead for this app's small matrices (and steal CPU from MediaPipe)
         from threadpoolctl import threadpool_limits
         threadpool_limits(limits=2, user_api="blas")
     except Exception:  # pragma: no cover
         pass
     qapp = QApplication(argv)
-    qapp.setApplicationName("Eye Tracker")
+    qapp.setApplicationName("Gazelle")
+    from PySide6.QtGui import QIcon
+    qapp.setWindowIcon(QIcon(os.path.join(os.path.dirname(__file__), "assets", "gazelle.png")))
     qapp.setQuitOnLastWindowClosed(False)
 
     lock = QLockFile(str(app_data_dir() / "app.lock"))
     if not lock.tryLock(100):
-        QMessageBox.information(None, "Eye Tracker", "Eye Tracker is already running (see the system tray).")
+        QMessageBox.information(None, "Gazelle", "Gazelle is already running (see the system tray).")
         return 0
 
     app = EyeTrackerApp(qapp)

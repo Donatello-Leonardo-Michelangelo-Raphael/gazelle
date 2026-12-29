@@ -18,6 +18,8 @@ __pycache__/
 *.jpeg
 *.mp4
 *.avi
+!site/*.png
+!eyetracker/assets/*.png
 sessions/
 profiles/
 

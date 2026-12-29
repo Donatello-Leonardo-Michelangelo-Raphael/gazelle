@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 class WelcomePage(QWizardPage):
     def __init__(self):
         super().__init__()
-        self.setTitle("Welcome to Eye Tracker")
+        self.setTitle("Welcome to Gazelle")
         lbl = QLabel(
             "This app uses your webcam to estimate where on the screen you're looking and shows a small "
             "circle there.<br><br>"
@@ -177,7 +177,7 @@ class ReadyPage(QWizardPage):
 class SetupWizard(QWizard):
     def __init__(self, settings: Settings, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Eye Tracker — Setup")
+        self.setWindowTitle("Gazelle — Setup")
         self.setWizardStyle(QWizard.ModernStyle)
         self.settings = copy.deepcopy(settings)
         self.camera_page = CameraPage(self.settings)

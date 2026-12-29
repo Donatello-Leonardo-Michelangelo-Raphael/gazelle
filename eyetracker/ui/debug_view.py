@@ -15,7 +15,7 @@ class DebugView(QWidget):
 
     def __init__(self, ear_threshold: float | None = None, feature_names: list[str] | None = None, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Eye Tracker — Debug view")
+        self.setWindowTitle("Gazelle — Debug view")
         self.ear_threshold = ear_threshold
         self.feature_names = feature_names or []
         self.image = QLabel("Waiting for camera…")

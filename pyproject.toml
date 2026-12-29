@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eyetracker"
 version = "2.0.0"
-description = "Webcam eye tracker: a click-through circle follows your gaze (Ctrl+wiggle on, Esc off)"
+description = "Gazelle, a webcam eye tracker: a click-through circle follows your gaze (Ctrl+wiggle on, Esc off)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -37,3 +37,6 @@ eyetracker = "eyetracker.app:main"
 
 [tool.setuptools.packages.find]
 include = ["eyetracker*"]
+
+[tool.setuptools.package-data]
+eyetracker = ["assets/*.png"]

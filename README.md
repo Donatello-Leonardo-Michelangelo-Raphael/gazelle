@@ -1,9 +1,13 @@
-# Webcam gaze tracker
+<p align="center"><img src="site/gazelle.png" width="300" alt="Gazelle logo: a gazelle wearing a glowing red visor"></p>
+
+# Gazelle
+
+**Concept Vision**
 
 A Windows tray app that uses an ordinary webcam to estimate where on the screen you're looking, and shows a small
 click-through circle there. You can also point with your eyes and click with a wink.
 
-**[Try the simulated demo](https://webcam-gaze-tracker.vercel.app)**: it runs in the browser and doesn't use your camera.
+**[Try the simulated demo](https://gazelle-vision.vercel.app)**: it runs in the browser and doesn't use your camera.
 
 ## What it does
 
@@ -31,8 +35,8 @@ shares the code that trains it, and you make your own.
 You need Windows, Python 3.10 or newer, and a webcam. 1280×720 at 30 fps works best.
 
 ```powershell
-git clone https://github.com/Donatello-Leonardo-Michelangelo-Raphael/webcam-gaze-tracker
-cd webcam-gaze-tracker
+git clone https://github.com/Donatello-Leonardo-Michelangelo-Raphael/gazelle
+cd gazelle
 python -m venv .venv
 .venv\Scripts\pip install -e .
 .venv\Scripts\python -m eyetracker           # the first run opens the setup wizard

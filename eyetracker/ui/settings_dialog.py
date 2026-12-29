@@ -62,7 +62,7 @@ def _scroll_tab(content: QWidget) -> QScrollArea:
 class SettingsDialog(QDialog):
     def __init__(self, settings: Settings, cameras: list[CameraInfo], preview: bool = True, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Eye Tracker — Settings")
+        self.setWindowTitle("Gazelle — Settings")
         self._orig = copy.deepcopy(settings)
         self._cameras = list(cameras)
         self._color = settings.overlay.color

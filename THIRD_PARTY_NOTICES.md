@@ -12,6 +12,8 @@ downloads them from their publishers when you first use an engine. Each keeps it
 | [One-Euro filter](https://gery.casiez.net/1euro/) | Smoothing algorithm | BSD-3 |
 | [PySide6](https://doc.qt.io/qtforpython-6/) | User interface (installed separately) | LGPL v3 |
 
+The Gazelle logo was made with Google's AI image tools.
+
 ## L2CS-Net
 
 ```

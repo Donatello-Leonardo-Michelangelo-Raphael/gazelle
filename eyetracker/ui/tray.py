@@ -95,7 +95,7 @@ class TrayIcon(QSystemTrayIcon):
         self._state = state
         self.setIcon(make_icon(STATE_COLORS.get(state, STATE_COLORS["idle"])))
         label = STATE_LABELS.get(state, state.title())
-        self.setToolTip(f"Eye Tracker — {label}" + (f": {detail}" if detail else ""))
+        self.setToolTip(f"Gazelle — {label}" + (f": {detail}" if detail else ""))
         self._toggle.setText("Stop tracking" if state in TRACKING_STATES else "Start tracking")
         self._eye_mouse.setEnabled(state in TRACKING_STATES)
         self._eye_mouse.setChecked(state == "eye_mouse")
