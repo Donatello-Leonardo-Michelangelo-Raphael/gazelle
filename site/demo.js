@@ -10,12 +10,14 @@ const files = {
   Garden: 'Water the tomatoes. Move the mint before it takes over.',
 };
 const DWELL = 500, NOISE = 13, JUMP = 58, R = 18;
+// Average miss in degrees, measured on 114 held-out dots with the same gaze network. 1 degree = 1/56.6 of the screen width.
+const MISS = { calon: .75, caloff: 6.3 }, WIDTH_DEG = 56.6;
 
 const folder = '<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h12l5 6h19a4 4 0 0 1 4 4v22H3Z" fill="#d98a1f"/><path d="M3 16h44v21a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="#ffc857"/><path d="M3 16h44v3H3Z" fill="#ffe09a"/></svg>';
 $('icons').innerHTML = Object.keys(files).map(n => `<div class="ic" data-t="${n}">${folder}${n}</div>`).join('');
 $('task').innerHTML = ['Start', 'Files', 'Mail'].map(n => `<span data-t="${n}">${n}</span>`).join('');
 
-let gaze = null, est = null, shown = null, trail = [], shut = false, hidden = 0;
+let gaze = null, est = null, shown = null, shut = false, hidden = 0;
 let latched = null, dwellOn = null, dwellAt = 0, farAt = 0, cool = 0;
 let human = -1e9, away = null, sayTimer;
 
@@ -42,7 +44,7 @@ function open(name) {
 function release() { latched = null; dwellOn = null; box.hidden = true; }
 
 function act(kind) {
-  if (!$('em').checked) return tell('Turn on the eye mouse to click with your eyes.');
+  if (!$('em').checked) return tell('Turn on “Control with your eyes” to click with a wink.');
   if (shut) return tell('Open your eyes first.');
   hidden = performance.now() + (kind === 'double' ? 420 : 200);
   if (!latched) return tell('Nothing is selected yet. Look at an object until the ring fills.');
@@ -76,7 +78,18 @@ stage.addEventListener('contextmenu', e => { e.preventDefault(); act('right'); }
 for (const [id, kind] of [['wl', 'left'], ['wr', 'right'], ['bb', 'double']]) $(id).addEventListener('click', () => { take(); act(kind); });
 $('shut').addEventListener('click', e => { take(); shut = !shut; e.currentTarget.setAttribute('aria-pressed', shut); e.currentTarget.textContent = shut ? 'Open eyes' : 'Close eyes'; if (shut) { release(); tell('Eyes closed: the circle hides.'); } });
 $('em').addEventListener('change', () => { take(); release(); });
+for (const id in MISS) $(id).addEventListener('change', () => {
+  take(); release(); menu.hidden = true;
+  tell(id === 'calon' ? 'Calibrated: the circle lands where you look.' : 'Without calibration: the circle misses where you look.');
+});
 $('controls').addEventListener('pointermove', take);
+
+// Where the tracker thinks you look: a steady miss that drifts a little across the screen, held inside its edges
+function aim(g, w, h) {
+  const u = g.x / w, v = g.y / h, turn = .42 + .22 * Math.sin(3 * u + 2 * v);
+  const d = MISS[$('calon').checked ? 'calon' : 'caloff'] * w / WIDTH_DEG * (1 + .12 * Math.sin(4 * u - 3 * v));
+  return { x: Math.max(0, Math.min(w, g.x + d * Math.cos(turn))), y: Math.max(0, Math.min(h, g.y + d * Math.sin(turn))) };
+}
 
 // Plays by itself until someone takes over
 const at = (n, dx = .5, dy = .45) => () => { const el = stage.querySelector(`[data-t="${n}"]`); const r = rect(el); return r.w ? { x: r.x + r.w * dx, y: r.y + r.h * dy } : { x: stage.clientWidth / 2, y: stage.clientHeight / 2 }; };
@@ -104,8 +117,7 @@ function frame(now) {
   if (!gaze) gaze = at('Recipes')();
   if (now - last > 33) {                                  // a 30 fps camera
     last = now;
-    const p = { x: gaze.x + gauss() * NOISE, y: gaze.y + gauss() * NOISE };
-    trail = [...trail.slice(-14), p];
+    const a = aim(gaze, w, h), p = { x: a.x + gauss() * NOISE, y: a.y + gauss() * NOISE };
     if (!est || Math.hypot(p.x - est.x, p.y - est.y) > JUMP) est = p;       // a saccade: jump
     else est = { x: est.x + (p.x - est.x) * .12, y: est.y + (p.y - est.y) * .12 };   // a fixation: average
   }
@@ -136,9 +148,9 @@ function frame(now) {
     const c = Math.cos(away), n = Math.sin(away), k = Math.min((w / 2 - 30) / Math.abs(c || 1e-6), (h / 2 - 30) / Math.abs(n || 1e-6));
     s = `<path transform="translate(${w / 2 + c * k} ${h / 2 + n * k}) rotate(${away * 180 / Math.PI})" d="M14 0-10-13-4 0-10 13Z" fill="#f0f" stroke="#fff" stroke-width="2.5" paint-order="stroke"/>`;
   } else if (!shut && now > hidden) {
-    if ($('raw').checked) s += trail.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#000" opacity="${(i + 1) / 15}"/>`).join('');
     const at = `cx="${shown.x}" cy="${shown.y}" fill="none"`;
     s += `<circle ${at} r="${R}" stroke="#fff" stroke-width="8"/><circle ${at} r="${R}" stroke="#000" stroke-width="5.6"/><circle ${at} r="${R}" stroke="#f0f" stroke-width="3.5"/>`;
+    s += `<circle id="eye" cx="${gaze.x}" cy="${gaze.y}" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`;
     if (ring) { const q = R + 9, L = 2 * Math.PI * q; s += `<circle ${at} r="${q}" stroke="#fff" stroke-width="7"/><circle ${at} r="${q}" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="${L * ring} ${L}" transform="rotate(-90 ${shown.x} ${shown.y})"/>`; }
   }
   over.innerHTML = s;

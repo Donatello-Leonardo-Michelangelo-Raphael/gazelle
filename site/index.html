@@ -14,12 +14,13 @@
   <div>
     <h1>Gazelle</h1>
     <p class="tag">Concept Vision</p>
-    <p>Point with your eyes, using any webcam. In this simulation, your mouse plays the part of your eyes: hold it still on something until the ring fills, then wink.</p>
+    <p class="lead">Redefining human-computer interaction.</p>
     <a class="main" href="https://github.com/Donatello-Leonardo-Michelangelo-Raphael/gazelle">Get the code</a>
   </div>
 </header>
 
 <section id="demo" aria-label="Simulated demo">
+  <p id="hint">This is a simulation: your mouse plays the part of your eyes, shown as a white dot. Hold it still on something until the ring fills, then click to wink.</p>
   <div id="stage">
     <svg class="wall" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
@@ -45,32 +46,33 @@
     <p id="say" role="status"></p>
   </div>
   <div id="controls">
+    <fieldset>
+      <legend>Feel the difference</legend>
+      <label><input type="radio" name="cal" id="calon" checked> Gazelle, calibrated</label>
+      <label><input type="radio" name="cal" id="caloff"> Without calibration</label>
+    </fieldset>
+    <p id="measured">Average miss: 0.75° with calibration, 6.3° without. Same network, one person sitting still. Everyday use is less precise.</p>
     <button id="wl" type="button">Wink left <small>click</small></button>
     <button id="wr" type="button">Wink right <small>right-click</small></button>
     <button id="bb" type="button">Blink twice <small>double-click</small></button>
     <button id="shut" type="button" aria-pressed="false">Close eyes</button>
-    <label><input id="em" type="checkbox" checked> Eye mouse</label>
-    <label><input id="raw" type="checkbox"> Show unsmoothed signal</label>
+    <label><input id="em" type="checkbox" checked> Control with your eyes</label>
   </div>
 </section>
 
 <section class="band how">
   <h2>From a face to a point on the screen</h2>
   <ol>
-    <li><b>Read the gaze.</b> A public neural network looks at your face and estimates the direction you're looking.</li>
-    <li><b>Fit it to you.</b> You follow dots for about 3½ minutes. That trains a small model for your eyes, camera and screen.</li>
-    <li><b>Steady it.</b> Smoothing holds the circle still while you look at one spot, then lets it jump when your eyes do.</li>
+    <li><b>MediaPipe, L2CS-Net, UniGaze</b> Neural networks that work out which way you're looking from a webcam picture of your face.</li>
+    <li><b>Calibration</b> You follow dots for about 3½ minutes, and Gazelle learns to turn that direction into a point on your screen, fitted to your eyes, camera and seat.</li>
+    <li><b>The result</b> Look at an icon, button or link and the circle settles on it. Wink to click, and it moves on when your eyes do.</li>
   </ol>
 </section>
 
 <section class="band facts">
   <div>
-    <h2>What to expect</h2>
-    <p>The real app runs on Windows. A webcam is less precise than a dedicated eye tracker: it suits icons and buttons better than single words. This demo has more even noise than real life, where light, glasses and moving about all matter.</p>
-  </div>
-  <div>
     <h2>Privacy</h2>
-    <p>This page is a simulation. It never asks for your camera, and the site has no analytics. The app processes video on your own PC. It keeps your calibration there, and saves pictures of your face only if you turn that on.</p>
+    <p>This demo never asks for your camera and stores nothing about you. If you install the Gazelle app on your Windows PC, your video is processed on that PC and never uploaded. Your calibration is saved locally, and pictures of your face are saved only if you turn that on.</p>
   </div>
 </section>
 
