@@ -13,6 +13,7 @@ header img{width:clamp(190px,21vw,264px);height:auto;-webkit-mask:linear-gradien
 header>div{flex:0 1 520px}
 h1{font-size:clamp(46px,6vw,70px)}
 .tag{font-size:clamp(20px,2.4vw,27px);color:#ff7a80;margin:0 0 8px}
+#banner{background:#b01226;color:#fff;text-align:center;font-weight:600;font-size:16px;line-height:1.4;padding:8px 16px}
 .lead{font-size:clamp(18px,1.8vw,22px)}
 .main{display:inline-block;margin-top:14px;background:#f7f2ee;color:#0d1428;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
